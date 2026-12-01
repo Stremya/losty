@@ -7,7 +7,7 @@
 * **База данных:** Entity Framework Core + MS SQL Server
 
 ## Полезные ссылки
-* Макеты интерфейса в Figma(пусто)
+* [Макеты интерфейса в Figma](https://www.figma.com/design/45129H780uxqYJ5jPhBbDL/Losty?node-id=0-1&p=f&t=caFQiQIkS3KCNv3Q-0)
 * [Техническое задание](https://docs.google.com/document/d/1y7ZLZgFsa1skX0PHOjBywl0fPOACtXfA/edit)
 * [Доска задач в Trello](https://trello.com/b/vcd6KMzL/losty-project)
 * [Тех документация проекта](https://docs.google.com/document/d/1-M1iRw5EwJQhkv7gCY965npToaI48vxzHUBdEsFEWFU/edit?hl=RU&tab=t.0)
