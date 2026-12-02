@@ -1,40 +1,35 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using Losty.Data;
-using Losty.Models;
+﻿using System;
+using System.Collections.Generic;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Losty.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel : ViewModelBase, INavigationService
 {
-    // Свойство которое хранит текущий открытый экран
-    [ObservableProperty]
-    private ViewModelBase _currentPage;
+    private readonly Dictionary<Type, Func<ViewModelBase>> _factories;
 
-    // Текущий авторизованный пользователь
     [ObservableProperty]
-    private User? _currentUser;
-
-    // Доступ к бд для всех экранов
-    public AppDbContext Db { get; }
+    public partial ViewModelBase CurrentViewModel { get; set; }
 
     public MainViewModel()
     {
-        Db = new AppDbContext();
+        _factories = new Dictionary<Type, Func<ViewModelBase>>
+        {
+            [typeof(LoginViewModel)] = () => new LoginViewModel(this),
+            [typeof(RegisterViewModel)] = () => new RegisterViewModel(this),
+            [typeof(ForgotPasswordViewModel)] = () => new ForgotPasswordViewModel(this),
+       //     [typeof(MainShellViewModel)] = () => new MainShellViewModel(this),
+       //     [typeof(SettingsViewModel)] = () => new SettingsViewModel(),
+        };
 
-        _currentPage = new LoginViewModel(this);
+        CurrentViewModel = _factories[typeof(LoginViewModel)]();
     }
 
-    // Методы навигации
-    public void NavigateTo(ViewModelBase page)
+    public void NavigateTo<TViewModel>() where TViewModel : ViewModelBase
     {
-        CurrentPage = page;
-    }
-
-    [RelayCommand]
-    public void Logout()
-    {
-        CurrentUser = null;
-        CurrentPage = new LoginViewModel(this);
+        if (_factories.TryGetValue(typeof(TViewModel), out var factory))
+        {
+            CurrentViewModel = factory();
+        }
     }
 }

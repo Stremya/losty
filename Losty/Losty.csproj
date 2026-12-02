@@ -9,6 +9,22 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <AvaloniaXaml Remove="Views\AdminPanelView.axaml" />
+    <AvaloniaXaml Remove="Views\CreateListingModalView.axaml" />
+    <AvaloniaXaml Remove="Views\MainShellView.axaml" />
+    <AvaloniaXaml Remove="Views\ProfileView.axaml" />
+    <AvaloniaXaml Remove="Views\SettingsView.axaml" />
+    <Compile Remove="ViewModels\AdminPanelViewModel.cs" />
+    <Compile Remove="ViewModels\CreateListingModalViewModel.cs" />
+    <Compile Remove="ViewModels\MainShellViewModel.cs" />
+    <Compile Remove="ViewModels\ProfileViewModel.cs" />
+    <Compile Remove="ViewModels\SettingsViewModel.cs" />
+    <Compile Remove="Views\AdminPanelView.axaml.cs" />
+    <Compile Remove="Views\CreateListingModalView.axaml.cs" />
+    <Compile Remove="Views\MainShellView.axaml.cs" />
+    <Compile Remove="Views\ProfileView.axaml.cs" />
+    <Compile Remove="Views\SettingsView.axaml.cs" />
+    <Folder Include="Data\" />
   </ItemGroup>
 
   <ItemGroup>

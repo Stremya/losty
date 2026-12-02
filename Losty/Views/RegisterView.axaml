@@ -1,0 +1,89 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Losty.ViewModels"
+             x:Class="Losty.Views.RegisterView"
+             x:DataType="vm:RegisterViewModel"
+             Background="{DynamicResource SystemRegionBrush}">
+
+    <Border Width="380"
+            Padding="28,32"
+            CornerRadius="16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="#FFFFFF"
+            BorderBrush="#E5E7EB"
+            BorderThickness="1">
+
+        <StackPanel Spacing="12">
+            <TextBlock Text="Регистрация"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,6"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+            <TextBox Text="{Binding FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="ФИО"
+                     CornerRadius="8"
+                     Padding="12,10" />
+
+            <TextBox Text="{Binding Login, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="Логин"
+                     CornerRadius="8"
+                     Padding="12,10" />
+
+            <TextBox Text="{Binding Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="+7 (___) ___-__-__"
+                     CornerRadius="8"
+                     Padding="12,10" />
+
+            <TextBox Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="Пароль"
+                     PasswordChar="•"
+                     CornerRadius="8"
+                     Padding="12,10" />
+
+            <TextBox Text="{Binding ConfirmPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="Подтверждение пароля"
+                     PasswordChar="•"
+                     CornerRadius="8"
+                     Padding="12,10" />
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                       FontSize="12"
+                       TextWrapping="Wrap" />
+
+            <Button Content="Зарегистрироваться"
+                    Command="{Binding RegisterCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="0,11"
+                    CornerRadius="8"
+                    Margin="0,4,0,0"
+                    FontWeight="SemiBold"
+                    Background="#2E6085"
+                    Foreground="#FFFFFF"
+                    Cursor="Hand" />
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Spacing="4"
+                        Margin="0,4,0,0">
+                <TextBlock Text="Уже есть аккаунт?"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Foreground="#1560BD" />
+                <Button Content="Войти"
+                        Command="{Binding GoToLoginCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0"
+                        FontSize="12"
+                        Foreground="#1560BD"
+                        Cursor="Hand" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
