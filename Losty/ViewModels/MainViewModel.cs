@@ -18,11 +18,11 @@ public partial class MainViewModel : ViewModelBase, INavigationService
             [typeof(LoginViewModel)] = () => new LoginViewModel(this),
             [typeof(RegisterViewModel)] = () => new RegisterViewModel(this),
             [typeof(ForgotPasswordViewModel)] = () => new ForgotPasswordViewModel(this),
-       //     [typeof(MainShellViewModel)] = () => new MainShellViewModel(this),
-       //     [typeof(SettingsViewModel)] = () => new SettingsViewModel(),
+            [typeof(MainShellViewModel)] = () => new MainShellViewModel(this),
+            [typeof(SettingsViewModel)] = () => new SettingsViewModel(),
         };
 
-        CurrentViewModel = _factories[typeof(LoginViewModel)]();
+        CurrentViewModel = _factories[typeof(MainShellViewModel)]();
     }
 
     public void NavigateTo<TViewModel>() where TViewModel : ViewModelBase
