@@ -81,10 +81,8 @@ public partial class RegisterViewModel : ViewModelBase
 
         try
         {
-            // Мок-задержка до подключения реального сервиса регистрации / EF Core
             await Task.Delay(500);
 
-            // После успешной регистрации переводим на экран входа (или на главный экран)
             _navigation?.NavigateTo<LoginViewModel>();
         }
         finally

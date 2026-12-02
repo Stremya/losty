@@ -1,0 +1,142 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Losty.ViewModels"
+             x:Class="Losty.Views.CreateListingModalView"
+             x:DataType="vm:CreateListingModalViewModel">
+
+    <Border Width="460"
+            Padding="24"
+            CornerRadius="16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1">
+        <StackPanel Spacing="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding HeaderTitle}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+                <Button Grid.Column="1"
+                        Content="✕"
+                        Command="{Binding CloseCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="6,2"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Cursor="Hand" />
+            </Grid>
+
+            <!-- Шаг 1/2 -->
+            <StackPanel IsVisible="{Binding IsStep1}" Spacing="18">
+                <Border Height="185"
+                        CornerRadius="12"
+                        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="6">
+                        <TextBlock Text="📷" FontSize="24" HorizontalAlignment="Center" />
+                        <TextBlock Text="Добавить фото"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Перетащите файл или нажмите для выбора (JPG, PNG)"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                    <Button Grid.Column="0"
+                            Content="Пропустить"
+                            Command="{Binding NextStepCommand}"
+                            Padding="16,9"
+                            CornerRadius="8"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Cursor="Hand" />
+
+                    <Button Grid.Column="2"
+                            Content="Отмена"
+                            Command="{Binding CloseCommand}"
+                            Padding="16,9"
+                            CornerRadius="8"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Cursor="Hand" />
+
+                    <Button Grid.Column="3"
+                            Content="Далее"
+                            Command="{Binding NextStepCommand}"
+                            Padding="20,9"
+                            CornerRadius="8"
+                            FontWeight="SemiBold"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                            Cursor="Hand" />
+                </Grid>
+            </StackPanel>
+
+            <!-- Шаг 2/2 -->
+            <StackPanel IsVisible="{Binding IsStep2}" Spacing="12">
+                <TextBox Text="{Binding Title, Mode=TwoWay}"
+                         PlaceholderText="Заголовок (например, Найдены ключи) *"
+                         CornerRadius="8"
+                         Padding="12,10" />
+
+                <TextBox Text="{Binding Location, Mode=TwoWay}"
+                         PlaceholderText="Место нахождения (город, корпус, аудитория) *"
+                         CornerRadius="8"
+                         Padding="12,10" />
+
+                <TextBox Text="{Binding Description, Mode=TwoWay}"
+                         PlaceholderText="Описание (приметы вещи, время, обстоятельства)"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Height="96"
+                         CornerRadius="8"
+                         Padding="12,10" />
+
+                <TextBox Text="{Binding Contact, Mode=TwoWay}"
+                         PlaceholderText="+7 (999) 123-45-67 (телефон, Telegram или кабинет) *"
+                         CornerRadius="8"
+                         Padding="12,10" />
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="10"
+                            Margin="0,8,0,0">
+                    <Button Content="Отмена"
+                            Command="{Binding CloseCommand}"
+                            Padding="18,9"
+                            CornerRadius="8"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Cursor="Hand" />
+
+                    <Button Content="Опубликовать"
+                            Command="{Binding CloseCommand}"
+                            Padding="20,9"
+                            CornerRadius="8"
+                            FontWeight="SemiBold"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                            Cursor="Hand" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

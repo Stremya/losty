@@ -1,0 +1,99 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Losty.ViewModels"
+             x:Class="Losty.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel MaxWidth="680"
+                    HorizontalAlignment="Left"
+                    Spacing="20">
+			<TextBlock Text="Настройки"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+			<!-- Оформление -->
+			<Border Padding="20"
+                    CornerRadius="14"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+				<StackPanel Spacing="12">
+					<TextBlock Text="Оформление"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button Content="Светлая тема"
+                                Command="{Binding SetLightThemeCommand}"
+                                Padding="16,9"
+                                CornerRadius="8"
+                                Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                Cursor="Hand" />
+
+						<Button Content="Тёмная тема"
+                                Command="{Binding SetDarkThemeCommand}"
+                                Padding="16,9"
+                                CornerRadius="8"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                Cursor="Hand" />
+					</StackPanel>
+				</StackPanel>
+			</Border>
+
+			<!-- Правила и поддержка -->
+			<Border Padding="20"
+                    CornerRadius="14"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+				<StackPanel Spacing="12">
+					<TextBlock Text="Правила и поддержка"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+					<Button Content="Правила публикации объявлений ▾"
+                            Command="{Binding ToggleRulesCommand}"
+                            HorizontalAlignment="Left"
+                            Padding="14,8"
+                            CornerRadius="8"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand" />
+
+					<TextBlock IsVisible="{Binding IsRulesExpanded}"
+                               Text="Указывайте точное место находки или потери, не публикуйте чужие персональные данные и удаляйте объявления после возврата вещи."
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+					<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+						<Button Content="Написать в Telegram"
+                                Command="{Binding NoOpCommand}"
+                                Padding="14,8"
+                                CornerRadius="8"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                Cursor="Hand" />
+
+						<Button Content="support@losty.app (копировать)"
+                                Command="{Binding NoOpCommand}"
+                                Padding="14,8"
+                                CornerRadius="8"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                Cursor="Hand" />
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>
