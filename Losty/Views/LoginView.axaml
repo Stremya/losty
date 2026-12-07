@@ -10,8 +10,8 @@
             CornerRadius="16"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#FFFFFF"
-            BorderBrush="#E5E7EB"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             BorderThickness="1">
 
         <StackPanel Spacing="14">
@@ -40,7 +40,7 @@
                     BorderThickness="0"
                     Padding="2,0"
                     FontSize="12"
-                    Foreground="#1560BD"
+                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                     Cursor="Hand" />
 
             <TextBlock Text="{Binding ErrorMessage}"
@@ -57,8 +57,8 @@
                     Padding="0,11"
                     CornerRadius="8"
                     FontWeight="SemiBold"
-                    Background="#1560BD"
-                    Foreground="#FFFFFF"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                    Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                     Cursor="Hand" />
 
             <Button Content="Создать новый аккаунт"
@@ -69,8 +69,8 @@
                     Padding="0,11"
                     CornerRadius="8"
                     Margin="0,2,0,0"
-                    Background="#FFFFFF"
-                    BorderBrush="#E5E7EB"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
                     BorderThickness="1"
                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                     Cursor="Hand" />
