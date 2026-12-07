@@ -2,6 +2,10 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 
+using Avalonia;
+using Avalonia.Styling;
+using CommunityToolkit.Mvvm.Input;
+
 namespace Losty.ViewModels;
 
 public partial class MainViewModel : ViewModelBase, INavigationService
@@ -31,5 +35,15 @@ public partial class MainViewModel : ViewModelBase, INavigationService
         {
             CurrentViewModel = factory();
         }
+    }
+    [RelayCommand]
+    public void ToggleTheme()
+    {
+        if (Application.Current is null) return;
+
+        Application.Current.RequestedThemeVariant =
+            Application.Current.ActualThemeVariant == ThemeVariant.Dark
+                ? ThemeVariant.Light
+                : ThemeVariant.Dark;
     }
 }
