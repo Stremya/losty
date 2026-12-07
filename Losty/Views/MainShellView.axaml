@@ -13,8 +13,8 @@
 			<Setter Property="FontWeight" Value="Normal" />
 		</Style>
 		<Style Selector="Button.nav-item.active">
-			<Setter Property="Background" Value="#EBF1FF" />
-			<Setter Property="Foreground" Value="#2563EB" />
+			<Setter Property="Background" Value="{DynamicResource NavActiveBackgroundBrush}" />
+			<Setter Property="Foreground" Value="{DynamicResource NavActiveForegroundBrush}" />
 			<Setter Property="FontWeight" Value="SemiBold" />
 		</Style>
 	</UserControl.Styles>
@@ -198,7 +198,7 @@
                             CornerRadius="8"
                             FontWeight="SemiBold"
                             Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Foreground=""
+                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                             Cursor="Hand" />
 				</Grid>
 
@@ -515,7 +515,7 @@
 
 		<!-- Модальное окно создания объявления -->
 		<Border IsVisible="{Binding CreateModal, Converter={x:Static ObjectConverters.IsNotNull}}"
-                Background="#B3F4F6F9">
+                Background="{DynamicResource ModalOverlayBrush}">
 			<ContentControl Content="{Binding CreateModal}" />
 		</Border>
 	</Grid>
