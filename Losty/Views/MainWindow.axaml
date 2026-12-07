@@ -3,7 +3,7 @@
         xmlns:vm="using:Losty.ViewModels"
         x:Class="Losty.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Losty — Бюро находок"
+        Title="Losty - Бюро находок"
         MinWidth="460"
         MinHeight="520"
         Width="1024"

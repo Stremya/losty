@@ -50,7 +50,6 @@
 		</ResourceDictionary>
 	</Application.Resources>
 
-
 	<Application.Styles>
 		<FluentTheme />
 	</Application.Styles>

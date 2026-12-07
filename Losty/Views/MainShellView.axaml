@@ -201,8 +201,8 @@
                             Padding="16,9"
                             CornerRadius="8"
                             FontWeight="SemiBold"
-                            Background="#1E90FF"
-                            Foreground="#FFFFFF"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                             Cursor="Hand" />
 				</Grid>
 				
