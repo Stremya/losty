@@ -82,7 +82,6 @@ public partial class RegisterViewModel : ViewModelBase
         try
         {
             await Task.Delay(500);
-
             _navigation?.NavigateTo<LoginViewModel>();
         }
         finally

@@ -21,7 +21,6 @@
 
 	<Grid>
 		<Grid ColumnDefinitions="230,*">
-			<!-- Левое боковое меню -->
 			<Border Grid.Column="0"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
@@ -35,7 +34,14 @@
 						<Border Width="28"
                                 Height="28"
                                 CornerRadius="7"
-                                Background="{DynamicResource AccentFillColorDefaultBrush}" />
+                                Background="{DynamicResource AccentFillColorDefaultBrush}">
+							<TextBlock Text="L"
+							           FontSize="16"
+							           FontWeight="Bold"
+							           HorizontalAlignment="Center"
+							           VerticalAlignment="Center"
+							           Foreground="#FFFFFF" />
+						</Border>
 						<TextBlock Text="Losty"
                                    FontSize="20"
                                    FontWeight="Bold"
@@ -159,18 +165,16 @@
 				</Grid>
 			</Border>
 
-			<!-- Правая рабочая область -->
 			<Grid Grid.Column="1"
                   RowDefinitions="Auto,*"
                   Margin="28,20,28,24">
-				<!-- Верхняя панель -->
 				<Grid Grid.Row="0"
                       IsVisible="{Binding IsListingsView}"
                       ColumnDefinitions="320,Auto,*,Auto"
                       ColumnSpacing="10"
                       Margin="0,0,0,28">
 					<TextBox Grid.Column="0"
-                             Text="{Binding SearchQuery, Mode=TwoWay}"
+                             Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              Watermark="Поиск по объявлениям..."
                              CornerRadius="8"
                              Padding="12,9" />
@@ -201,8 +205,7 @@
                             Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                             Cursor="Hand" />
 				</Grid>
-
-				<!-- Основной контент -->
+				
 				<Grid Grid.Row="1">
 					<Grid IsVisible="{Binding IsListingsView}">
 						<ScrollViewer IsVisible="{Binding !IsEmptyState}"
@@ -238,18 +241,25 @@
 													<StackPanel Spacing="10">
 														<Border Height="175"
                                                                 CornerRadius="10"
-                                                                Padding="10"
+                                                                ClipToBounds="True"
                                                                 Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-															<Border HorizontalAlignment="Right"
-                                                                    VerticalAlignment="Top"
-                                                                    Padding="10,5"
-                                                                    CornerRadius="12"
-                                                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
-																<TextBlock Text="{Binding RemainingText}"
-                                                                           FontSize="11"
-                                                                           FontWeight="SemiBold"
-                                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-															</Border>
+															<Grid>
+																<Image Source="{Binding Image}"
+																       IsVisible="{Binding Image, Converter={x:Static ObjectConverters.IsNotNull}}"
+																       Stretch="UniformToFill" />
+
+																<Border HorizontalAlignment="Right"
+																        VerticalAlignment="Top"
+																        Margin="10"
+																        Padding="10,5"
+																        CornerRadius="12"
+																        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+																	<TextBlock Text="{Binding RemainingText}"
+																	           FontSize="11"
+																	           FontWeight="SemiBold"
+																	           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+																</Border>
+															</Grid>
 														</Border>
 
 														<TextBlock Text="{Binding Title}"
@@ -278,12 +288,18 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!-- Empty State -->
 						<StackPanel IsVisible="{Binding IsEmptyState}"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Spacing="10"
                                     Margin="0,0,0,40">
+							<TextBlock Text="{Binding SectionTitle}"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Left"
+                                       Margin="0,0,0,24"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
 							<Border Width="52"
                                     Height="52"
                                     CornerRadius="26"
@@ -329,74 +345,99 @@
 			</Grid>
 		</Grid>
 
-		<!-- Поповер фильтров (макет) -->
 		<Border IsVisible="{Binding IsFiltersOpen}"
-                Width="270"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Margin="580,66,0,0"
-                Padding="18"
-                CornerRadius="12"
-                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1">
-			<StackPanel Spacing="12">
-				<StackPanel Spacing="5">
-					<TextBlock Text="Город" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-					<ComboBox SelectedIndex="0" HorizontalAlignment="Stretch" CornerRadius="8">
-						<ComboBoxItem Content="Все города" />
-						<ComboBoxItem Content="Москва" />
-						<ComboBoxItem Content="Санкт-Петербург" />
-					</ComboBox>
-				</StackPanel>
+				Width="270"
+				HorizontalAlignment="Left"
+				VerticalAlignment="Top"
+				Margin="580,66,0,0"
+				CornerRadius="12"
+				BoxShadow="0 8 24 0 #1F000000">
 
-				<StackPanel Spacing="5">
-					<TextBlock Text="Филиал / Адрес" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-					<ComboBox SelectedIndex="0" HorizontalAlignment="Stretch" CornerRadius="8">
-						<ComboBoxItem Content="Все филиалы" />
-						<ComboBoxItem Content="Главный корпус" />
-						<ComboBoxItem Content="Библиотека" />
-					</ComboBox>
-				</StackPanel>
+			<ExperimentalAcrylicBorder CornerRadius="12">
+				<ExperimentalAcrylicBorder.Material>
+					<ExperimentalAcrylicMaterial BackgroundSource="Digger"
+											   TintColor="#FFFFFF"
+											   TintOpacity="0.88"
+											   MaterialOpacity="0.85" />
+				</ExperimentalAcrylicBorder.Material>
 
-				<StackPanel Spacing="5">
-					<TextBlock Text="Категория" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-					<ComboBox SelectedIndex="0" HorizontalAlignment="Stretch" CornerRadius="8">
-						<ComboBoxItem Content="Все категории" />
-						<ComboBoxItem Content="Ключи и документы" />
-						<ComboBoxItem Content="Электроника" />
-					</ComboBox>
-				</StackPanel>
+				<Border Padding="18"
+						CornerRadius="12"
+						BorderBrush="#E5E7EB"
+						BorderThickness="1">
 
-				<Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
-					<Button Grid.Column="0"
-                            Content="Сбросить"
-                            Command="{Binding ResetFiltersCommand}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Padding="0,8"
-                            CornerRadius="8"
-                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            Cursor="Hand" />
+					<ThemeVariantScope RequestedThemeVariant="Light">
+						<StackPanel Spacing="12">
+							<StackPanel Spacing="5">
+								<TextBlock Text="Город"
+										   FontSize="12"
+										   Foreground="#6B7280" />
+								<ComboBox ItemsSource="{Binding Cities}"
+										  SelectedItem="{Binding SelectedCity, Mode=TwoWay}"
+										  HorizontalAlignment="Stretch"
+										  Background="#F3F4F6"
+										  BorderThickness="0"
+										  CornerRadius="8" />
+							</StackPanel>
 
-					<Button Grid.Column="1"
-                            Content="Применить"
-                            Command="{Binding ApplyFiltersPopupCommand}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Padding="0,8"
-                            CornerRadius="8"
-                            FontWeight="SemiBold"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                            Cursor="Hand" />
-				</Grid>
-			</StackPanel>
+							<StackPanel Spacing="5">
+								<TextBlock Text="Филиал / Адрес"
+										   FontSize="12"
+										   Foreground="#6B7280" />
+								<ComboBox ItemsSource="{Binding Branches}"
+										  SelectedItem="{Binding SelectedBranch, Mode=TwoWay}"
+										  HorizontalAlignment="Stretch"
+										  Background="#F3F4F6"
+										  BorderThickness="0"
+										  CornerRadius="8" />
+							</StackPanel>
+
+							<StackPanel Spacing="5">
+								<TextBlock Text="Категория"
+										   FontSize="12"
+										   Foreground="#6B7280" />
+								<ComboBox ItemsSource="{Binding Categories}"
+										  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+										  HorizontalAlignment="Stretch"
+										  Background="#F3F4F6"
+										  BorderThickness="0"
+										  CornerRadius="8" />
+							</StackPanel>
+
+							<Grid ColumnDefinitions="*,*"
+								  ColumnSpacing="10"
+								  Margin="0,6,0,0">
+								<Button Grid.Column="0"
+										Content="Сбросить"
+										Command="{Binding ResetFiltersCommand}"
+										HorizontalAlignment="Stretch"
+										HorizontalContentAlignment="Center"
+										Padding="0,8"
+										CornerRadius="8"
+										Background="#FFFFFF"
+										Foreground="#111827"
+										BorderBrush="#E5E7EB"
+										BorderThickness="1"
+										Cursor="Hand" />
+
+								<Button Grid.Column="1"
+										Content="Применить"
+										Command="{Binding ApplyFiltersPopupCommand}"
+										HorizontalAlignment="Stretch"
+										HorizontalContentAlignment="Center"
+										Padding="0,8"
+										CornerRadius="8"
+										FontWeight="SemiBold"
+										Background="#1D6CE0"
+										Foreground="#FFFFFF"
+										Cursor="Hand" />
+							</Grid>
+						</StackPanel>
+					</ThemeVariantScope>
+				</Border>
+			</ExperimentalAcrylicBorder>
 		</Border>
 
-		<!-- Модальное окно деталей объявления -->
 		<Border IsVisible="{Binding IsDetailsOpen}"
                 Background="#B3F4F6F9">
 			<Border Width="760"
@@ -407,13 +448,20 @@
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
-				<Grid ColumnDefinitions="310,*" ColumnSpacing="24">
+				<Grid ColumnDefinitions="310,*"
+                      ColumnSpacing="24">
 					<Border Grid.Column="0"
                             Height="340"
                             CornerRadius="12"
-                            Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            ClipToBounds="True"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+						<Image Source="{Binding SelectedListing.Image}"
+						       IsVisible="{Binding SelectedListing.Image, Converter={x:Static ObjectConverters.IsNotNull}}"
+						       Stretch="UniformToFill" />
+					</Border>
 
-					<Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+					<Grid Grid.Column="1"
+                          RowDefinitions="Auto,*,Auto">
 						<Grid Grid.Row="0" ColumnDefinitions="*,Auto">
 							<Border HorizontalAlignment="Left"
                                     Padding="12,5"
@@ -435,7 +483,9 @@
                                     Cursor="Hand" />
 						</Grid>
 
-						<StackPanel Grid.Row="1" Spacing="8" Margin="0,12,0,16">
+						<StackPanel Grid.Row="1"
+                                    Spacing="8"
+                                    Margin="0,12,0,16">
 							<TextBlock Text="{Binding SelectedListing.Title}"
                                        FontSize="20"
                                        FontWeight="Bold"
@@ -457,7 +507,9 @@
                                        Margin="0,10,0,0"
                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-							<StackPanel Orientation="Horizontal" Spacing="4" Margin="0,10,0,0">
+							<StackPanel Orientation="Horizontal"
+                                        Spacing="4"
+                                        Margin="0,10,0,0">
 								<TextBlock Text="Контакты:"
                                            FontSize="13"
                                            FontWeight="SemiBold"
@@ -467,11 +519,18 @@
                                            FontWeight="SemiBold"
                                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
 							</StackPanel>
+
+							<TextBlock Text="{Binding ActionBannerText}"
+                                       IsVisible="{Binding ActionBannerText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
 						</StackPanel>
 
 						<StackPanel Grid.Row="2" Spacing="10">
 							<Button Content="Скопировать контакты"
-                                    Command="{Binding CloseDetailsCommand}"
+                                    Command="{Binding CopyContactsCommand}"
+                                    CommandParameter="{Binding $self}"
                                     HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Center"
                                     Padding="0,11"
@@ -484,7 +543,7 @@
 							<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
 								<Button Grid.Column="0"
                                         Content="Редактировать"
-                                        Command="{Binding CloseDetailsCommand}"
+                                        Command="{Binding EditListingCommand}"
                                         HorizontalAlignment="Stretch"
                                         HorizontalContentAlignment="Center"
                                         Padding="0,9"
@@ -496,7 +555,7 @@
 
 								<Button Grid.Column="1"
                                         Content="Пожаловаться"
-                                        Command="{Binding CloseDetailsCommand}"
+                                        Command="{Binding ReportListingCommand}"
                                         HorizontalAlignment="Stretch"
                                         HorizontalContentAlignment="Center"
                                         Padding="0,9"
@@ -513,7 +572,141 @@
 			</Border>
 		</Border>
 
-		<!-- Модальное окно создания объявления -->
+		<Border IsVisible="{Binding IsEditOpen}"
+                Background="{DynamicResource ModalOverlayBrush}">
+			<Border Width="480"
+                    Padding="24"
+                    CornerRadius="16"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+				<StackPanel Spacing="12">
+					<Grid ColumnDefinitions="*,Auto">
+						<TextBlock Grid.Column="0"
+						           Text="Редактирование объявления"
+						           FontSize="18"
+						           FontWeight="Bold"
+						           VerticalAlignment="Center"
+						           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+						<Button Grid.Column="1"
+						        Content="✕"
+						        Command="{Binding CancelEditCommand}"
+						        Background="Transparent"
+						        BorderThickness="0"
+						        Padding="6,2"
+						        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+						        Cursor="Hand" />
+					</Grid>
+
+					<Border Height="140"
+					        CornerRadius="10"
+					        ClipToBounds="True"
+					        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+					        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+					        BorderThickness="1">
+						<Grid>
+							<Image Source="{Binding EditPhotoPreview}"
+							       IsVisible="{Binding EditPhotoPreview, Converter={x:Static ObjectConverters.IsNotNull}}"
+							       Stretch="UniformToFill" />
+
+							<TextBlock Text="Фото не выбрано"
+							           IsVisible="{Binding EditPhotoPreview, Converter={x:Static ObjectConverters.IsNull}}"
+							           HorizontalAlignment="Center"
+							           VerticalAlignment="Center"
+							           FontSize="12"
+							           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+						</Grid>
+					</Border>
+
+					<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+						<Button Grid.Column="0"
+						        Content="Выбрать фото"
+						        Command="{Binding PickEditPhotoCommand}"
+						        CommandParameter="{Binding $self}"
+						        Padding="12,6"
+						        CornerRadius="8"
+						        FontSize="12"
+						        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+						        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+						        BorderThickness="1"
+						        Cursor="Hand" />
+
+						<TextBlock Grid.Column="1"
+						           Text="{Binding EditPhotoName}"
+						           FontSize="12"
+						           VerticalAlignment="Center"
+						           TextTrimming="CharacterEllipsis"
+						           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+						<Button Grid.Column="2"
+						        Content="Убрать"
+						        Command="{Binding ClearEditPhotoCommand}"
+						        IsVisible="{Binding EditPhotoPreview, Converter={x:Static ObjectConverters.IsNotNull}}"
+						        Padding="10,6"
+						        CornerRadius="8"
+						        FontSize="12"
+						        Background="Transparent"
+						        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+						        Cursor="Hand" />
+					</Grid>
+
+					<TextBox Text="{Binding EditTitle, Mode=TwoWay}"
+					         Watermark="Заголовок *"
+					         CornerRadius="8"
+					         Padding="12,9" />
+
+					<TextBox Text="{Binding EditLocation, Mode=TwoWay}"
+					         Watermark="Место нахождения *"
+					         CornerRadius="8"
+					         Padding="12,9" />
+
+					<TextBox Text="{Binding EditDescription, Mode=TwoWay}"
+					         Watermark="Описание"
+					         AcceptsReturn="True"
+					         TextWrapping="Wrap"
+					         Height="84"
+					         CornerRadius="8"
+					         Padding="12,9" />
+
+					<TextBox Text="{Binding EditContact, Mode=TwoWay}"
+					         Watermark="Контакты *"
+					         CornerRadius="8"
+					         Padding="12,9" />
+
+					<TextBlock Text="{Binding EditErrorMessage}"
+					           IsVisible="{Binding EditErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+					           Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+					           FontSize="12"
+					           TextWrapping="Wrap" />
+
+					<StackPanel Orientation="Horizontal"
+					            HorizontalAlignment="Right"
+					            Spacing="10"
+					            Margin="0,6,0,0">
+						<Button Content="Отмена"
+						        Command="{Binding CancelEditCommand}"
+						        Padding="16,9"
+						        CornerRadius="8"
+						        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+						        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+						        BorderThickness="1"
+						        Cursor="Hand" />
+
+						<Button Content="Сохранить"
+						        Command="{Binding SaveEditCommand}"
+						        Padding="18,9"
+						        CornerRadius="8"
+						        FontWeight="SemiBold"
+						        Background="#1E90FF"
+						        Foreground="#FFFFFF"
+						        Cursor="Hand" />
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</Border>
 		<Border IsVisible="{Binding CreateModal, Converter={x:Static ObjectConverters.IsNotNull}}"
                 Background="{DynamicResource ModalOverlayBrush}">
 			<ContentControl Content="{Binding CreateModal}" />

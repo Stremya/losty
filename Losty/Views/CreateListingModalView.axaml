@@ -4,7 +4,7 @@
              x:Class="Losty.Views.CreateListingModalView"
              x:DataType="vm:CreateListingModalViewModel">
 
-    <Border Width="460"
+	<Border Width="460"
             Padding="24"
             CornerRadius="16"
             HorizontalAlignment="Center"
@@ -12,51 +12,85 @@
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             BorderThickness="1">
-        <StackPanel Spacing="16">
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0"
+		<StackPanel Spacing="16">
+			<Grid ColumnDefinitions="*,Auto">
+				<TextBlock Grid.Column="0"
                            Text="{Binding HeaderTitle}"
                            FontSize="18"
                            FontWeight="Bold"
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-                <Button Grid.Column="1"
+				<Button Grid.Column="1"
                         Content="✕"
-                        Command="{Binding CloseCommand}"
+                        Command="{Binding CancelCommand}"
                         Background="Transparent"
                         BorderThickness="0"
                         Padding="6,2"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Cursor="Hand" />
-            </Grid>
+			</Grid>
 
-            <!-- Шаг 1/2 -->
-            <StackPanel IsVisible="{Binding IsStep1}" Spacing="18">
-                <Border Height="185"
+			<StackPanel IsVisible="{Binding IsStep1}"
+                        Spacing="14">
+				<Button Command="{Binding PickPhotoCommand}"
+                        CommandParameter="{Binding $self}"
+                        HorizontalAlignment="Stretch"
+                        Height="185"
+                        Padding="0"
                         CornerRadius="12"
                         Background="{DynamicResource SubtleFillColorSecondaryBrush}"
                         BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                        BorderThickness="1">
-                    <StackPanel HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Spacing="6">
-                        <TextBlock Text="📷" FontSize="24" HorizontalAlignment="Center" />
-                        <TextBlock Text="Добавить фото"
-                                   FontSize="13"
-                                   FontWeight="SemiBold"
-                                   HorizontalAlignment="Center"
-                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-                        <TextBlock Text="Перетащите файл или нажмите для выбора (JPG, PNG)"
-                                   FontSize="11"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-                </Border>
+                        BorderThickness="1"
+                        Cursor="Hand">
+					<Grid>
+						<Image Source="{Binding SelectedPhotoPreview}"
+                               IsVisible="{Binding SelectedPhotoPreview, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Stretch="UniformToFill" />
 
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
-                    <Button Grid.Column="0"
+						<StackPanel IsVisible="{Binding SelectedPhotoPreview, Converter={x:Static ObjectConverters.IsNull}}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="6"
+                                    Margin="16">
+							<TextBlock Text="📷"
+                                       FontSize="24"
+                                       HorizontalAlignment="Center" />
+							<TextBlock Text="Добавить фото"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+							<TextBlock Text="Нажмите для выбора файла (JPG, PNG, WEBP)"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+						</StackPanel>
+					</Grid>
+				</Button>
+
+				<Grid ColumnDefinitions="*,Auto"
+                      IsVisible="{Binding SelectedPhotoName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+					<TextBlock Text="{Binding SelectedPhotoName}"
+                               FontSize="12"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<Button Grid.Column="1"
+                            Content="Убрать фото"
+                            Command="{Binding ClearPhotoCommand}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="6,2"
+                            FontSize="12"
+                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                            Cursor="Hand" />
+				</Grid>
+
+				<Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                      ColumnSpacing="8">
+					<Button Grid.Column="0"
                             Content="Пропустить"
                             Command="{Binding NextStepCommand}"
                             Padding="16,9"
@@ -67,9 +101,9 @@
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Cursor="Hand" />
 
-                    <Button Grid.Column="2"
+					<Button Grid.Column="2"
                             Content="Отмена"
-                            Command="{Binding CloseCommand}"
+                            Command="{Binding CancelCommand}"
                             Padding="16,9"
                             CornerRadius="8"
                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -77,49 +111,54 @@
                             BorderThickness="1"
                             Cursor="Hand" />
 
-                    <Button Grid.Column="3"
+					<Button Grid.Column="3"
                             Content="Далее"
                             Command="{Binding NextStepCommand}"
                             Padding="20,9"
                             CornerRadius="8"
                             FontWeight="SemiBold"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                            Background="#1E90FF"
+                            Foreground="#FFFFFF"
                             Cursor="Hand" />
-                </Grid>
-            </StackPanel>
+				</Grid>
+			</StackPanel>
 
-            <!-- Шаг 2/2 -->
-            <StackPanel IsVisible="{Binding IsStep2}" Spacing="12">
-                <TextBox Text="{Binding Title, Mode=TwoWay}"
-                         PlaceholderText="Заголовок (например, Найдены ключи) *"
+			<StackPanel IsVisible="{Binding IsStep2}"
+                        Spacing="12">
+				<TextBox Text="{Binding Title, Mode=TwoWay}"
+                         Watermark="Заголовок (например, Найдены ключи) *"
                          CornerRadius="8"
                          Padding="12,10" />
 
-                <TextBox Text="{Binding Location, Mode=TwoWay}"
-                         PlaceholderText="Место нахождения (город, корпус, аудитория) *"
+				<TextBox Text="{Binding Location, Mode=TwoWay}"
+                         Watermark="Место нахождения (город, корпус, аудитория) *"
                          CornerRadius="8"
                          Padding="12,10" />
 
-                <TextBox Text="{Binding Description, Mode=TwoWay}"
-                         PlaceholderText="Описание (приметы вещи, время, обстоятельства)"
+				<TextBox Text="{Binding Description, Mode=TwoWay}"
+                         Watermark="Описание (приметы вещи, время, обстоятельства)"
                          AcceptsReturn="True"
                          TextWrapping="Wrap"
                          Height="96"
                          CornerRadius="8"
                          Padding="12,10" />
 
-                <TextBox Text="{Binding Contact, Mode=TwoWay}"
-                         PlaceholderText="+7 (999) 123-45-67 (телефон, Telegram или кабинет) *"
+				<TextBox Text="{Binding Contact, Mode=TwoWay}"
+                         Watermark="+7 (999) 123-45-67 (телефон, Telegram или кабинет) *"
                          CornerRadius="8"
                          Padding="12,10" />
 
-                <StackPanel Orientation="Horizontal"
+				<TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                           FontSize="12" />
+
+				<StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             Spacing="10"
                             Margin="0,8,0,0">
-                    <Button Content="Отмена"
-                            Command="{Binding CloseCommand}"
+					<Button Content="Отмена"
+                            Command="{Binding CancelCommand}"
                             Padding="18,9"
                             CornerRadius="8"
                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -127,16 +166,16 @@
                             BorderThickness="1"
                             Cursor="Hand" />
 
-                    <Button Content="Опубликовать"
-                            Command="{Binding CloseCommand}"
+					<Button Content="Опубликовать"
+                            Command="{Binding PublishCommand}"
                             Padding="20,9"
                             CornerRadius="8"
                             FontWeight="SemiBold"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                            Background="#1E90FF"
+                            Foreground="#FFFFFF"
                             Cursor="Hand" />
-                </StackPanel>
-            </StackPanel>
-        </StackPanel>
-    </Border>
+				</StackPanel>
+			</StackPanel>
+		</StackPanel>
+	</Border>
 </UserControl>

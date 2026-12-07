@@ -3,11 +3,168 @@
         xmlns:vm="using:Losty.ViewModels"
         x:Class="Losty.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Losty"
+        Title="Losty - Бюро находок"
         MinWidth="460"
         MinHeight="520"
         Width="1024"
         Height="680">
 
-	<ContentControl Content="{Binding CurrentViewModel}" />
+	<Window.KeyBindings>
+		<KeyBinding Gesture="Ctrl+H" Command="{Binding GoToMainShellCommand}" />
+		<KeyBinding Gesture="Ctrl+L" Command="{Binding GoToLoginCommand}" />
+		<KeyBinding Gesture="Ctrl+T" Command="{Binding ToggleThemeCommand}" />
+		<KeyBinding Gesture="F1" Command="{Binding OpenAboutCommand}" />
+	</Window.KeyBindings>
+
+	<Grid RowDefinitions="Auto,*,Auto">
+
+		<Border Grid.Row="0"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                BorderThickness="0,0,0,1">
+			<Menu>
+				<MenuItem Header="_Файл">
+					<MenuItem Header="Главная оболочка"
+                              InputGesture="Ctrl+H"
+                              Command="{Binding GoToMainShellCommand}" />
+					<MenuItem Header="Экран входа"
+                              InputGesture="Ctrl+L"
+                              Command="{Binding GoToLoginCommand}" />
+					<Separator />
+					<MenuItem Header="Выход"
+                              InputGesture="Alt+F4"
+                              Command="{Binding ExitAppCommand}" />
+				</MenuItem>
+
+				<MenuItem Header="_Вид">
+					<MenuItem Header="Переключить тему (Светлая / Тёмная)"
+                              InputGesture="Ctrl+T"
+                              Command="{Binding ToggleThemeCommand}" />
+					<MenuItem Header="Показывать строку состояния"
+                              Command="{Binding ToggleStatusBarCommand}" />
+				</MenuItem>
+
+				<MenuItem Header="_Справка">
+					<MenuItem Header="О программе Losty"
+                              InputGesture="F1"
+                              Command="{Binding OpenAboutCommand}" />
+				</MenuItem>
+			</Menu>
+		</Border>
+
+		<Grid Grid.Row="1">
+			<ContentControl Content="{Binding CurrentViewModel}" />
+
+			<Border IsVisible="{Binding ToastMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,16,16"
+                    Padding="14,10"
+                    CornerRadius="8"
+                    Background="#1F2937"
+                    BorderBrush="#374151"
+                    BorderThickness="1">
+				<TextBlock Text="{Binding ToastMessage}"
+                           Foreground="#FFFFFF"
+                           FontSize="12"
+                           FontWeight="Medium" />
+			</Border>
+
+			<Border IsVisible="{Binding IsAboutDialogOpen}"
+                    Background="#66000000">
+				<Border Width="380"
+                        Padding="24"
+                        CornerRadius="12"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource SystemRegionBrush}"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1">
+					<StackPanel Spacing="12">
+						<TextBlock Text="Losty — Бюро находок"
+                                   FontSize="18"
+                                   FontWeight="SemiBold" />
+						<TextBlock Text="Настольное приложение для поиска и публикации потерянных и найденных вещей."
+                                   TextWrapping="Wrap"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+						<Border Padding="10,8"
+                                CornerRadius="6"
+                                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}">
+							<StackPanel Spacing="4">
+								<TextBlock Text="{Binding AppVersion, StringFormat='Версия сборки: {0}'}"
+                                           FontSize="12" />
+								<TextBlock Text="Стек: .NET 10, Avalonia UI, CommunityToolkit.Mvvm"
+                                           FontSize="12" />
+							</StackPanel>
+						</Border>
+						<Button Content="Закрыть"
+                                Command="{Binding CloseAboutCommand}"
+                                HorizontalAlignment="Right"
+                                Padding="16,7"
+                                CornerRadius="6" />
+					</StackPanel>
+				</Border>
+			</Border>
+		</Grid>
+
+		<Border Grid.Row="2"
+                IsVisible="{Binding IsStatusBarVisible}"
+                Height="26"
+                Padding="12,0"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                BorderThickness="0,1,0,0">
+			<Grid ColumnDefinitions="*,Auto,Auto,Auto">
+
+				<StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+					<Ellipse Width="8"
+                             Height="8"
+                             Fill="#22C55E" />
+					<TextBlock Text="{Binding StatusText}"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+				</StackPanel>
+
+				<Border Grid.Column="1"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1,0,0,0"
+                        Padding="10,0"
+                        Margin="8,3,0,3">
+					<TextBlock Text="{Binding CurrentSectionName}"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+				</Border>
+
+				<Border Grid.Column="2"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1,0,0,0"
+                        Padding="10,0"
+                        Margin="8,3,0,3">
+					<TextBlock Text="{Binding ConnectionStatus}"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+				</Border>
+
+				<Border Grid.Column="3"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                        BorderThickness="1,0,0,0"
+                        Padding="10,0"
+                        Margin="8,3,0,3">
+					<TextBlock Text="{Binding AppVersion}"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+				</Border>
+
+			</Grid>
+		</Border>
+
+	</Grid>
 </Window>

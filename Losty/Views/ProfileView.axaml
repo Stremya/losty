@@ -5,134 +5,197 @@
              x:DataType="vm:ProfileViewModel">
 
 	<ScrollViewer VerticalScrollBarVisibility="Auto">
-		<StackPanel MaxWidth="680"
+		<StackPanel Spacing="22"
+                    MaxWidth="760"
                     HorizontalAlignment="Left"
-                    Spacing="20">
+                    Margin="24,20,24,28">
+
 			<TextBlock Text="Профиль"
-                       FontSize="22"
+                       FontSize="26"
                        FontWeight="Bold"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-			<!-- Шапка профиля -->
-			<Border Padding="20"
-                    CornerRadius="14"
+			<Border Padding="28"
+                    CornerRadius="16"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
-				<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
-					<Border Grid.Column="0"
-                            Width="64"
-                            Height="64"
-                            CornerRadius="32"
-                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-						<TextBlock Text="ИН"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-					</Border>
+				<StackPanel Spacing="18">
+					<Grid ColumnDefinitions="Auto,Auto,*,Auto"
+                          ColumnSpacing="16"
+                          VerticalAlignment="Center">
+						<Border Grid.Column="0"
+                                Width="68"
+                                Height="68"
+                                CornerRadius="34"
+                                VerticalAlignment="Center"
+                                Background="#D1D5DB" />
 
-					<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-						<TextBlock Text="{Binding DisplayName}"
-                                   FontSize="17"
-                                   FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-						<TextBlock Text="{Binding Email}"
+						<StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="5">
+							<Button Content="Изменить фото"
+                                    Command="{Binding ChangePhotoCommand}"
+                                    Padding="16,9"
+                                    CornerRadius="8"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Background="#EBF3FF"
+                                    BorderBrush="#BFDBFE"
+                                    BorderThickness="1"
+                                    Foreground="#1E90FF"
+                                    Cursor="Hand" />
+
+							<TextBlock Text="{Binding PhotoStatusText}"
+                                       IsVisible="{Binding PhotoStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+						</StackPanel>
+
+						<Button Grid.Column="3"
+                                Content="Выйти с аккаунта"
+                                Command="{Binding LogoutCommand}"
+                                VerticalAlignment="Center"
+                                Padding="16,9"
+                                CornerRadius="8"
+                                FontSize="13"
+                                FontWeight="Medium"
+                                Background="#F3F4F6"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                Foreground="#6B7280"
+                                Cursor="Hand" />
+					</Grid>
+
+					<Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+						<StackPanel Grid.Column="0" Spacing="6">
+							<TextBlock Text="Имя (никнейм)"
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+							<TextBox Text="{Binding DisplayName, Mode=TwoWay}"
+                                     CornerRadius="8"
+                                     Padding="14,11"
+                                     FontSize="14"
+                                     Background="#F9FAFB"
+                                     BorderBrush="#E5E7EB"
+                                     BorderThickness="1" />
+						</StackPanel>
+
+						<StackPanel Grid.Column="1" Spacing="6">
+							<TextBlock Text="Контактные данные (телефон / Telegram)"
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+							<TextBox Text="{Binding ContactInfo, Mode=TwoWay}"
+                                     CornerRadius="8"
+                                     Padding="14,11"
+                                     FontSize="14"
+                                     Background="#F9FAFB"
+                                     BorderBrush="#E5E7EB"
+                                     BorderThickness="1" />
+						</StackPanel>
+					</Grid>
+
+					<StackPanel Spacing="6">
+						<TextBlock Text="Электронная почта"
                                    FontSize="13"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+						<TextBox Text="{Binding Email, Mode=TwoWay}"
+                                 CornerRadius="8"
+                                 Padding="14,11"
+                                 FontSize="14"
+                                 Background="#F9FAFB"
+                                 BorderBrush="#E5E7EB"
+                                 BorderThickness="1" />
 					</StackPanel>
 
-					<Button Grid.Column="2"
-                            Content="Сменить фото"
-                            Command="{Binding NoOpCommand}"
-                            VerticalAlignment="Center"
-                            Padding="14,8"
-                            CornerRadius="8"
-                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            Cursor="Hand" />
-				</Grid>
-			</Border>
+					<StackPanel Orientation="Horizontal"
+                                Spacing="14"
+                                Margin="0,2,0,0">
+						<Button Content="Сохранить изменения"
+                                Command="{Binding SaveProfileCommand}"
+                                Padding="20,12"
+                                CornerRadius="8"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Background="#1E90FF"
+                                Foreground="#FFFFFF"
+                                Cursor="Hand" />
 
-			<!-- Личные данные -->
-			<Border Padding="20"
-                    CornerRadius="14"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
-				<StackPanel Spacing="14">
-					<TextBlock Text="Личные данные"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-
-					<StackPanel Spacing="5">
-						<TextBlock Text="Имя" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-						<TextBox Text="{Binding DisplayName, Mode=TwoWay}" CornerRadius="8" Padding="12,9" />
+						<TextBlock Text="{Binding ProfileMessage}"
+                                   IsVisible="{Binding ProfileMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   VerticalAlignment="Center"
+                                   FontSize="13"
+                                   Foreground="#1E90FF" />
 					</StackPanel>
-
-					<StackPanel Spacing="5">
-						<TextBlock Text="Контакты" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-						<TextBox Text="{Binding ContactInfo, Mode=TwoWay}" CornerRadius="8" Padding="12,9" />
-					</StackPanel>
-
-					<StackPanel Spacing="5">
-						<TextBlock Text="Email" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-						<TextBox Text="{Binding Email, Mode=TwoWay}" CornerRadius="8" Padding="12,9" />
-					</StackPanel>
-
-					<Button Content="Сохранить изменения"
-                            Command="{Binding NoOpCommand}"
-                            HorizontalAlignment="Left"
-                            Padding="18,9"
-                            CornerRadius="8"
-                            FontWeight="SemiBold"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                            Cursor="Hand" />
 				</StackPanel>
 			</Border>
 
-			<!-- Смена пароля и выход -->
-			<Border Padding="20"
-                    CornerRadius="14"
+			<Border Padding="28"
+                    CornerRadius="16"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
 				<StackPanel Spacing="14">
-					<TextBlock Text="Безопасность"
-                               FontSize="16"
+					<TextBlock Text="Смена пароля"
+                               FontSize="17"
                                FontWeight="SemiBold"
+                               Margin="0,0,0,4"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-					<TextBox PlaceholderText="Текущий пароль" PasswordChar="•" CornerRadius="8" Padding="12,9" />
-					<TextBox PlaceholderText="Новый пароль" PasswordChar="•" CornerRadius="8" Padding="12,9" />
-					<TextBox PlaceholderText="Подтвердите новый пароль" PasswordChar="•" CornerRadius="8" Padding="12,9" />
+					<TextBox Text="{Binding CurrentPassword, Mode=TwoWay}"
+                             Watermark="Текущий пароль"
+                             PasswordChar="•"
+                             CornerRadius="8"
+                             Padding="14,11"
+                             FontSize="14"
+                             Background="#F9FAFB"
+                             BorderBrush="#E5E7EB"
+                             BorderThickness="1" />
 
-					<Grid ColumnDefinitions="Auto,*,Auto" Margin="0,4,0,0">
-						<Button Grid.Column="0"
-                                Content="Обновить пароль"
-                                Command="{Binding NoOpCommand}"
-                                Padding="18,9"
-                                CornerRadius="8"
-                                FontWeight="SemiBold"
-                                Background="{DynamicResource AccentFillColorDefaultBrush}"
-                                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                                Cursor="Hand" />
+					<Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+						<TextBox Grid.Column="0"
+                                 Text="{Binding NewPassword, Mode=TwoWay}"
+                                 Watermark="Новый пароль"
+                                 PasswordChar="•"
+                                 CornerRadius="8"
+                                 Padding="14,11"
+                                 FontSize="14"
+                                 Background="#F9FAFB"
+                                 BorderBrush="#E5E7EB"
+                                 BorderThickness="1" />
 
-						<Button Grid.Column="2"
-                                Content="Выйти из аккаунта"
-                                Command="{Binding LogoutCommand}"
-                                Padding="16,9"
-                                CornerRadius="8"
-                                Background="#FEF2F2"
-                                BorderBrush="#FECACA"
-                                BorderThickness="1"
-                                Foreground="#DC2626"
-                                Cursor="Hand" />
+						<TextBox Grid.Column="1"
+                                 Text="{Binding ConfirmNewPassword, Mode=TwoWay}"
+                                 Watermark="Повторите пароль"
+                                 PasswordChar="•"
+                                 CornerRadius="8"
+                                 Padding="14,11"
+                                 FontSize="14"
+                                 Background="#F9FAFB"
+                                 BorderBrush="#E5E7EB"
+                                 BorderThickness="1" />
 					</Grid>
+
+					<TextBlock Text="{Binding PasswordMessage}"
+                               IsVisible="{Binding PasswordMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               FontSize="13"
+                               Foreground="#1E90FF" />
+
+					<Button Content="Обновить пароль"
+                            Command="{Binding UpdatePasswordCommand}"
+                            HorizontalAlignment="Left"
+                            Padding="20,11"
+                            CornerRadius="8"
+                            Margin="0,4,0,0"
+                            FontSize="13"
+                            FontWeight="Medium"
+                            Background="#FFFFFF"
+                            BorderBrush="#E5E7EB"
+                            BorderThickness="1"
+                            Foreground="#374151"
+                            Cursor="Hand" />
 				</StackPanel>
 			</Border>
 		</StackPanel>

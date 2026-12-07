@@ -5,7 +5,7 @@
              x:DataType="vm:LoginViewModel"
              Background="{DynamicResource SystemRegionBrush}">
 
-    <Border Width="380"
+	<Border Width="380"
             Padding="28,32"
             CornerRadius="16"
             HorizontalAlignment="Center"
@@ -14,26 +14,26 @@
             BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             BorderThickness="1">
 
-        <StackPanel Spacing="14">
-            <TextBlock Text="Вход в Losty"
+		<StackPanel Spacing="14">
+			<TextBlock Text="Вход в Losty"
                        FontSize="22"
                        FontWeight="SemiBold"
                        HorizontalAlignment="Center"
                        Margin="0,0,0,6"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-            <TextBox Text="{Binding Identifier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+			<TextBox Text="{Binding Identifier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      Watermark="Логин, телефон или email"
                      CornerRadius="8"
                      Padding="12,10" />
 
-            <TextBox Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+			<TextBox Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      Watermark="Пароль"
                      PasswordChar="•"
                      CornerRadius="8"
                      Padding="12,10" />
 
-            <Button Content="Забыли пароль?"
+			<Button Content="Забыли пароль?"
                     Command="{Binding ForgotPasswordCommand}"
                     HorizontalAlignment="Right"
                     Background="Transparent"
@@ -43,13 +43,13 @@
                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                     Cursor="Hand" />
 
-            <TextBlock Text="{Binding ErrorMessage}"
+			<TextBlock Text="{Binding ErrorMessage}"
                        IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                        FontSize="12"
                        TextWrapping="Wrap" />
 
-            <Button Content="Войти"
+			<Button Content="Войти"
                     Command="{Binding LoginCommand}"
                     IsEnabled="{Binding !IsBusy}"
                     HorizontalAlignment="Stretch"
@@ -61,7 +61,7 @@
                     Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                     Cursor="Hand" />
 
-            <Button Content="Создать новый аккаунт"
+			<Button Content="Создать новый аккаунт"
                     Command="{Binding RegisterCommand}"
                     IsEnabled="{Binding !IsBusy}"
                     HorizontalAlignment="Stretch"
@@ -74,6 +74,6 @@
                     BorderThickness="1"
                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                     Cursor="Hand" />
-        </StackPanel>
-    </Border>
+		</StackPanel>
+	</Border>
 </UserControl>
