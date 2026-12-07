@@ -10,8 +10,8 @@
             CornerRadius="16"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#FFFFFF"
-            BorderBrush="#E5E7EB"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             BorderThickness="1">
 
         <StackPanel Spacing="12">
@@ -63,8 +63,8 @@
                     CornerRadius="8"
                     Margin="0,4,0,0"
                     FontWeight="SemiBold"
-                    Background="#2E6085"
-                    Foreground="#FFFFFF"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                    Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                     Cursor="Hand" />
 
             <StackPanel Orientation="Horizontal"
@@ -74,14 +74,14 @@
                 <TextBlock Text="Уже есть аккаунт?"
                            FontSize="12"
                            VerticalAlignment="Center"
-                           Foreground="#1560BD" />
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                 <Button Content="Войти"
                         Command="{Binding GoToLoginCommand}"
                         Background="Transparent"
                         BorderThickness="0"
                         Padding="0"
                         FontSize="12"
-                        Foreground="#1560BD"
+                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                         Cursor="Hand" />
             </StackPanel>
         </StackPanel>

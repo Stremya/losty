@@ -22,7 +22,7 @@ public partial class MainViewModel : ViewModelBase, INavigationService
             [typeof(SettingsViewModel)] = () => new SettingsViewModel(),
         };
 
-        CurrentViewModel = _factories[typeof(MainShellViewModel)]();
+        CurrentViewModel = _factories[typeof(LoginViewModel)]();
     }
 
     public void NavigateTo<TViewModel>() where TViewModel : ViewModelBase
