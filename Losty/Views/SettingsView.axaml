@@ -4,96 +4,156 @@
              x:Class="Losty.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
 
-	<ScrollViewer VerticalScrollBarVisibility="Auto">
-		<StackPanel MaxWidth="680"
-                    HorizontalAlignment="Left"
-                    Spacing="20">
-			<TextBlock Text="Настройки"
+    <Grid RowDefinitions="*,Auto">
+        <StackPanel Grid.Row="0"
+                    Spacing="18"
+                    MaxWidth="640"
+                    HorizontalAlignment="Left">
+
+            <TextBlock Text="Настройки"
                        FontSize="22"
                        FontWeight="Bold"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-			<!-- Оформление -->
-			<Border Padding="20"
+            <Border Padding="20"
                     CornerRadius="14"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
-				<StackPanel Spacing="12">
-					<TextBlock Text="Оформление"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0"
+                                Spacing="4"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Тема оформления"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Text="Переключается мгновенно без перезапуска"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
 
-					<StackPanel Orientation="Horizontal" Spacing="10">
-						<Button Content="Светлая тема"
-                                Command="{Binding SetLightThemeCommand}"
-                                Padding="16,9"
-                                CornerRadius="8"
-                                Background="{DynamicResource AccentFillColorDefaultBrush}"
-                                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                                Cursor="Hand" />
+                    <Border Grid.Column="1"
+                            Padding="3"
+                            CornerRadius="8"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <StackPanel Orientation="Horizontal" Spacing="2">
+                            <Button Content="Светлая"
+                                    Command="{Binding SetLightThemeCommand}"
+                                    Padding="14,6"
+                                    CornerRadius="6"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderThickness="0"
+                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                    Cursor="Hand" />
 
-						<Button Content="Тёмная тема"
-                                Command="{Binding SetDarkThemeCommand}"
-                                Padding="16,9"
-                                CornerRadius="8"
-                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                Cursor="Hand" />
-					</StackPanel>
-				</StackPanel>
-			</Border>
+                            <Button Content="Тёмная"
+                                    Command="{Binding SetDarkThemeCommand}"
+                                    Padding="14,6"
+                                    CornerRadius="6"
+                                    FontSize="12"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Cursor="Hand" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
 
-			<!-- Правила и поддержка -->
-			<Border Padding="20"
+            <Border Padding="20"
                     CornerRadius="14"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
-				<StackPanel Spacing="12">
-					<TextBlock Text="Правила и поддержка"
-                               FontSize="16"
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Помощь и поддержка"
+                               FontSize="15"
                                FontWeight="SemiBold"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-					<Button Content="Правила публикации объявлений ▾"
-                            Command="{Binding ToggleRulesCommand}"
-                            HorizontalAlignment="Left"
-                            Padding="14,8"
+                    <Button Command="{Binding ToggleRulesCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="14,11"
                             CornerRadius="8"
                             Background="{DynamicResource SubtleFillColorSecondaryBrush}"
                             BorderThickness="0"
-                            Cursor="Hand" />
+                            Cursor="Hand">
+                        <TextBlock Text="Инструкция (правила сервиса и хранение 30 дней)"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </Button>
 
-					<TextBlock IsVisible="{Binding IsRulesExpanded}"
-                               Text="Указывайте точное место находки или потери, не публикуйте чужие персональные данные и удаляйте объявления после возврата вещи."
-                               TextWrapping="Wrap"
-                               FontSize="13"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <Border IsVisible="{Binding IsRulesExpanded}"
+                            Padding="14,10"
+                            CornerRadius="8"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <TextBlock Text="Объявления о найденных и потерянных вещах хранятся в каталоге 30 дней, после чего автоматически переносятся в раздел «Истекшие»."
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Border>
 
-					<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
-						<Button Content="Написать в Telegram"
-                                Command="{Binding NoOpCommand}"
-                                Padding="14,8"
-                                CornerRadius="8"
-                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                Cursor="Hand" />
+                    <Border Padding="14,9"
+                            CornerRadius="8"
+                            Background="#EBF1FF"
+                            BorderBrush="#BFDBFE"
+                            BorderThickness="1">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Поддержка в Telegram"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
 
-						<Button Content="support@losty.app (копировать)"
-                                Command="{Binding NoOpCommand}"
-                                Padding="14,8"
-                                CornerRadius="8"
-                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                Cursor="Hand" />
-					</StackPanel>
-				</StackPanel>
-			</Border>
-		</StackPanel>
-	</ScrollViewer>
+                            <Button Grid.Column="1"
+                                    Content="Открыть в Telegram ↗"
+                                    Command="{Binding OpenTelegramCommand}"
+                                    Padding="12,6"
+                                    CornerRadius="6"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                    Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                    Cursor="Hand" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       FontSize="12"
+                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Margin="0,16,0,0">
+            <TextBlock Text="Поддержка и обратная связь:"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{Binding SupportEmail}"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+            <Button Content="Копировать"
+                    Command="{Binding CopySupportEmailCommand}"
+                    CommandParameter="{Binding $self}"
+                    Padding="10,4"
+                    CornerRadius="6"
+                    FontSize="11"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Cursor="Hand" />
+        </StackPanel>
+    </Grid>
 </UserControl>

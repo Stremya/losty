@@ -1,4 +1,6 @@
-﻿namespace Losty.Models;
+﻿using Avalonia.Media.Imaging;
+
+namespace Losty.Models;
 
 public sealed class ListingItem
 {
@@ -15,4 +17,6 @@ public sealed class ListingItem
     public string RemainingText { get; init; } = string.Empty;
     public bool IsUrgent { get; init; }
     public string Section { get; init; } = "AllListings";
+    public string? ImagePath { get; init; }
+    public Bitmap? Image { get; init; }
 }

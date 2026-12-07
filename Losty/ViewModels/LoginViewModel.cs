@@ -92,6 +92,8 @@ public partial class LoginViewModel : ViewModelBase
                 ErrorMessage = "Неверный логин или пароль.";
                 return;
             }
+
+            _navigation?.NavigateTo<MainShellViewModel>();
         }
         finally
         {

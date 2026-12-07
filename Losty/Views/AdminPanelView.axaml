@@ -5,147 +5,141 @@
              x:Class="Losty.Views.AdminPanelView"
              x:DataType="vm:AdminPanelViewModel">
 
-	<ScrollViewer VerticalScrollBarVisibility="Auto">
-		<StackPanel Spacing="18">
-			<TextBlock Text="Панель администратора"
-                       FontSize="22"
-                       FontWeight="Bold"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+	<StackPanel Spacing="18"
+                Margin="20,16,20,24">
+		<TextBlock Text="Панель администратора"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
-			<!-- Вкладки -->
-			<StackPanel Orientation="Horizontal" Spacing="8">
-				<Button Content="{Binding ComplaintsTabText}"
-                        Command="{Binding SelectTabCommand}"
-                        CommandParameter="Complaints"
-                        Padding="14,8"
-                        CornerRadius="8"
-                        Cursor="Hand" />
+		<StackPanel Orientation="Horizontal"
+                    Spacing="8">
+			<Button Content="{Binding ComplaintsTabText}"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="Complaints"
+                    Padding="14,7"
+                    CornerRadius="8"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    Background="#1E90FF"
+                    Foreground="#FFFFFF"
+                    Cursor="Hand" />
 
-				<Button Content="Журнал аудита"
-                        Command="{Binding SelectTabCommand}"
-                        CommandParameter="Audit"
-                        Padding="14,8"
-                        CornerRadius="8"
-                        Cursor="Hand" />
+			<Button Content="Журнал аудита"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="Audit"
+                    Padding="14,7"
+                    CornerRadius="8"
+                    FontSize="12"
+                    Background="#FFFFFF"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    Foreground="#6B7280"
+                    Cursor="Hand" />
 
-				<Button Content="Пользователи и города"
-                        Command="{Binding SelectTabCommand}"
-                        CommandParameter="Users"
-                        Padding="14,8"
-                        CornerRadius="8"
-                        Cursor="Hand" />
+			<Button Content="Пользователи и города"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="Users"
+                    Padding="14,7"
+                    CornerRadius="8"
+                    FontSize="12"
+                    Background="#FFFFFF"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    Foreground="#6B7280"
+                    Cursor="Hand" />
 
-				<Button Content="{Binding PendingTabText}"
-                        Command="{Binding SelectTabCommand}"
-                        CommandParameter="Pending"
-                        Padding="14,8"
-                        CornerRadius="8"
-                        Cursor="Hand" />
-			</StackPanel>
+			<Button Content="{Binding PendingTabText}"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="Pending"
+                    Padding="14,7"
+                    CornerRadius="8"
+                    FontSize="12"
+                    Background="#FFFFFF"
+                    BorderBrush="#E5E7EB"
+                    BorderThickness="1"
+                    Foreground="#6B7280"
+                    Cursor="Hand" />
+		</StackPanel>
 
-			<!-- Вкладка 1: Жалобы -->
-			<Border IsVisible="{Binding IsComplaintsTab}"
-                    Padding="18"
-                    CornerRadius="14"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
+		<TextBlock Text="{Binding StatusBanner}"
+                   IsVisible="{Binding StatusBanner, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   FontSize="12"
+                   Foreground="#1E90FF" />
+
+		<Border IsVisible="{Binding IsComplaintsTab}"
+                CornerRadius="12"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1">
+			<StackPanel>
+				<Grid ColumnDefinitions="2*,1.3*,1.2*,1*,1.5*"
+                      Margin="18,12">
+					<TextBlock Grid.Column="0" Text="ОБЪЯВЛЕНИЕ" Margin="0,0,12,0" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<TextBlock Grid.Column="1" Text="ПРИЧИНА" Margin="0,0,12,0" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<TextBlock Grid.Column="2" Text="ОТПРАВИТЕЛЬ" Margin="0,0,12,0" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<TextBlock Grid.Column="3" Text="СТАТУС" Margin="0,0,12,0" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+					<TextBlock Grid.Column="4" Text="ДЕЙСТВИЯ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+				</Grid>
+
+				<Rectangle Height="1" Fill="{DynamicResource DividerStrokeColorDefaultBrush}" />
+
 				<ItemsControl ItemsSource="{Binding Complaints}">
 					<ItemsControl.ItemTemplate>
 						<DataTemplate x:DataType="models:ComplaintRow">
-							<Border Padding="0,10"
-                                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
-                                    BorderThickness="0,0,0,1">
-								<Grid ColumnDefinitions="2*,2*,1.5*,Auto" ColumnSpacing="12">
-									<TextBlock Grid.Column="0" Text="{Binding ListingTitle}" VerticalAlignment="Center" />
-									<TextBlock Grid.Column="1" Text="{Binding Reason}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<TextBlock Grid.Column="2" Text="{Binding Sender}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
-										<Button Content="Изменить" Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).NoOpCommand}" Padding="10,5" CornerRadius="6" Cursor="Hand" />
-										<Button Content="Удалить" Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).NoOpCommand}" Padding="10,5" CornerRadius="6" Cursor="Hand" />
+							<StackPanel>
+								<Grid ColumnDefinitions="2*,1.3*,1.2*,1*,1.5*"
+                                      Margin="18,12">
+									<TextBlock Grid.Column="0" Text="{Binding ListingTitle}" Margin="0,0,12,0" FontSize="12" FontWeight="Medium" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+									<TextBlock Grid.Column="1" Text="{Binding Reason}" Margin="0,0,12,0" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+									<TextBlock Grid.Column="2" Text="{Binding Sender}" Margin="0,0,12,0" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+									<Border Grid.Column="3"
+                                            Margin="0,0,12,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Padding="10,4"
+                                            CornerRadius="10"
+                                            Background="#FEF3C7">
+										<TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold" Foreground="#D97706" />
+									</Border>
+
+									<StackPanel Grid.Column="4"
+                                                Orientation="Horizontal"
+                                                Spacing="6"
+                                                VerticalAlignment="Center">
+										<Button Content="Редактировать"
+                                                Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).EditComplaintCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="10,5"
+                                                CornerRadius="6"
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Background="#EBF3FF"
+                                                BorderThickness="0"
+                                                Foreground="#1E90FF"
+                                                Cursor="Hand" />
+
+										<Button Content="Удалить"
+                                                Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).DeleteComplaintCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="10,5"
+                                                CornerRadius="6"
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Background="#FEF2F2"
+                                                BorderThickness="0"
+                                                Foreground="#DC2626"
+                                                Cursor="Hand" />
 									</StackPanel>
 								</Grid>
-							</Border>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
-			</Border>
 
-			<!-- Вкладка 2: Журнал аудита -->
-			<Border IsVisible="{Binding IsAuditTab}"
-                    Padding="18"
-                    CornerRadius="14"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
-				<ItemsControl ItemsSource="{Binding AuditLogs}">
-					<ItemsControl.ItemTemplate>
-						<DataTemplate x:DataType="models:AuditLogRow">
-							<Border Padding="0,10"
-                                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
-                                    BorderThickness="0,0,0,1">
-								<Grid ColumnDefinitions="1.5*,1.5*,3*" ColumnSpacing="12">
-									<TextBlock Grid.Column="0" Text="{Binding Timestamp}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<TextBlock Grid.Column="1" Text="{Binding Actor}" FontWeight="SemiBold" />
-									<TextBlock Grid.Column="2" Text="{Binding Action}" />
-								</Grid>
-							</Border>
+								<Rectangle Height="1" Fill="{DynamicResource DividerStrokeColorDefaultBrush}" />
+							</StackPanel>
 						</DataTemplate>
 					</ItemsControl.ItemTemplate>
 				</ItemsControl>
-			</Border>
-
-			<!-- Вкладка 3: Пользователи и города -->
-			<Border IsVisible="{Binding IsUsersTab}"
-                    Padding="18"
-                    CornerRadius="14"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
-				<ItemsControl ItemsSource="{Binding UsersAndCities}">
-					<ItemsControl.ItemTemplate>
-						<DataTemplate x:DataType="models:UserCityRow">
-							<Border Padding="0,10"
-                                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
-                                    BorderThickness="0,0,0,1">
-								<Grid ColumnDefinitions="2*,2*,1.5*" ColumnSpacing="12">
-									<TextBlock Grid.Column="0" Text="{Binding Username}" FontWeight="SemiBold" />
-									<TextBlock Grid.Column="1" Text="{Binding City}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<TextBlock Grid.Column="2" Text="{Binding Role}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-								</Grid>
-							</Border>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
-			</Border>
-
-			<!-- Вкладка 4: На проверке -->
-			<Border IsVisible="{Binding IsPendingTab}"
-                    Padding="18"
-                    CornerRadius="14"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
-				<ItemsControl ItemsSource="{Binding PendingItems}">
-					<ItemsControl.ItemTemplate>
-						<DataTemplate x:DataType="models:ModerationRow">
-							<Border Padding="0,10"
-                                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
-                                    BorderThickness="0,0,0,1">
-								<Grid ColumnDefinitions="2*,2*,1.5*,Auto" ColumnSpacing="12">
-									<TextBlock Grid.Column="0" Text="{Binding ListingTitle}" VerticalAlignment="Center" />
-									<TextBlock Grid.Column="1" Text="{Binding CategoryAndBranch}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<TextBlock Grid.Column="2" Text="{Binding Sender}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-									<StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
-										<Button Content="Одобрить" Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).NoOpCommand}" Padding="10,5" CornerRadius="6" Cursor="Hand" />
-										<Button Content="Отклонить" Command="{Binding $parent[UserControl].((vm:AdminPanelViewModel)DataContext).NoOpCommand}" Padding="10,5" CornerRadius="6" Cursor="Hand" />
-									</StackPanel>
-								</Grid>
-							</Border>
-						</DataTemplate>
-					</ItemsControl.ItemTemplate>
-				</ItemsControl>
-			</Border>
-		</StackPanel>
-	</ScrollViewer>
+			</StackPanel>
+		</Border>
+	</StackPanel>
 </UserControl>
